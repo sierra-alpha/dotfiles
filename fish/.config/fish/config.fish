@@ -20,6 +20,17 @@ end
 
 fish_add_path ~/.local/bin
 
+# Go's bin directory, where `go install` puts binaries: $GOPATH/bin when GOPATH
+# is set, ~/go/bin otherwise. Does not call `go`, and is skipped when the
+# directory does not exist.
+begin
+    set -l go_bin ~/go/bin
+    if test -n "$GOPATH[1]"
+        set go_bin $GOPATH[1]/bin
+    end
+    test -d $go_bin; and fish_add_path $go_bin
+end
+
 if test $TERM = "dumb"
     function fish_prompt
         echo "\$ "
